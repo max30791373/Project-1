@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subway Surfers Фан-Сайт</title>
+    <link rel="stylesheet" href="CSS/Проект.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <ul class="menu-list">
+                <li class="menu-item"><a href="#home" class="active">Головна</a></li>
+                <li class="menu-item"><a href="#about-game">Про гру</a></li>
+                <!-- Перехід у папку HTML -->
+                <li class="menu-item"><a href="HTML/Персонажі.html">Персонажі</a></li>
+                <li class="menu-item"><a href="HTML/Скейти.html">Скейти</a></li>
+                <li class="menu-item"><a href="#world-tour">Світове Турне</a></li>
+                <!-- ВИПРАВЛЕНО: Посилання на завантаження в Play Маркет -->
+                <li class="menu-item"><a href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&hl=ua" target="_blank">Скачати</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Головний екран -->
+    <main class="main-content" id="home">
+        <div class="logo-container">
+            <img class="logo-img" src="images/logo.png" alt="Subway Surfers Логотип">
+        </div>
+        <!-- ВИПРАВЛЕНО: Посилання на гру в Play Маркет -->
+        <a href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&hl=ua" target="_blank" class="play-btn">Грати зараз!</a>
+    </main>
+
+    <!-- Секція 1: Текст 1 (Жовтий фoн, Картинка ліворуч, Текст праворуч) -->
+    <section class="info-section alternate-bg" id="about-game">
+        <div class="section-container">
+            <div class="section-image">
+                <img src="images/image1.jpg" alt="Про Subway Surfers">
+            </div>
+            <div class="section-text">
+                <h2>Про гру</h2>
+                <p>Subway Surfers — нескінченна мобільна відеогра жанру раннера-платформера розроблена данськими компаніями Kiloo і SYBO Games, одна з найпопулярніших мобільних ігор у світі.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секція 2: Текст 2 (Червоний фон, Текст ліворуч, Картинка праворуч) -->
+    <section class="info-section red-bg" id="gameplay">
+        <div class="section-container reverse">
+            <div class="section-image">
+                <img src="images/image2.jpg" alt="Геймплей гри">
+            </div>
+            <div class="section-text">
+                <h2>Сюжет та мета</h2>
+                <p>Головний герой гри обмалював графіті вагон поїзда. Це помічає охоронець із собакою, после чого починається гонитва залізничними коліями. Мета гри полягає в тому, щоб керований гравцем персонаж пробіг якнайдалі, ухиляючись від зустрічних поїздів і долаючи перешкоди.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Підвал сайту -->
+    <footer class="game-footer">
+        <div class="footer-container">
+            <div class="footer-main-link">
+                <!-- ВИПРАВЛЕНО: Додано атрибут rel для безпеки -->
+                <a href="https://subwaysurfers.com" target="_blank" rel="noopener noreferrer" class="footer-logo-btn">
+                    Офіційний сайт Subway Surfers
+                </a>
+            </div>
+            <div class="footer-socials">
+                <span class="socials-title">Стеж за грою:</span>
+                <div class="socials-links">
+                    <!-- ВИПРАВЛЕНО: Точні лінки на офіційні сторінки та соцмережі гри -->
+                    <a href="https://www.instagram.com/sybo_games/" target="_blank" rel="noopener noreferrer" class="social-btn instagram">Instagram</a>
+                    <a href="https://www.youtube.com/@subwaysurfers/videos" target="_blank" rel="noopener noreferrer" class="social-btn youtube">YouTube</a>
+                    <a href="https://www.tiktok.com/@subwaysurfers" target="_blank" rel="noopener noreferrer" class="social-btn tiktok">TikTok</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Фан-сайт Subway Surfers. Усі права захищені.</p>
+        </div>
+    </footer>
+
+    <!-- Скрипт автоматичного перемикання -->
+    <script>
+        const sections = document.querySelectorAll('main, section');
+        const navLinks = document.querySelectorAll('.menu-list .menu-item a');
+
+        function changeActiveLink() {
+            let scrollPosition = window.scrollY + 300;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPosition >= sectionTop && scrollPosition < (sectionTop + sectionHeight)) {
+                    navLinks.forEach(link => {
+                        const href = link.getAttribute('href');
+                        link.classList.remove('active');
+                        if (href === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                        if (sectionId === 'gameplay' && href === '#about-game') {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        window.addEventListener('scroll', changeActiveLink);
+    </script>
+</body>
+</html>
